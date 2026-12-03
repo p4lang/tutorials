@@ -22,11 +22,12 @@ print_usage() {
     1>&2 echo "    2026-Sep-01"
     1>&2 echo "    2026-Oct-01"
     1>&2 echo "    2026-Nov-01"
+    1>&2 echo "    2026-Dec-01"
 }
 
 if [ $# -eq 0 ]
 then
-    VERSION="2026-Nov-01"
+    VERSION="2026-Dec-01"
     echo "No version specified.  Defaulting to ${VERSION}"
 elif [ $# -eq 1 ]
 then
@@ -37,6 +38,12 @@ else
 fi
 
 case ${VERSION} in
+    2026-Dec-01)
+	export INSTALL_BEHAVIORAL_MODEL_SOURCE_VERSION="1.15.9"
+	export INSTALL_PI_SOURCE_VERSION="v0.1.7"
+	export INSTALL_P4C_SOURCE_VERSION="v1.2.5.20"
+	export INSTALL_PTF_SOURCE_VERSION="v0.12.5"
+	;;
     2026-Nov-01)
 	export INSTALL_BEHAVIORAL_MODEL_SOURCE_VERSION="bdc839670cb057fbb6ebac3283a28118a274f14c"
 	export INSTALL_PI_SOURCE_VERSION="701b9992ca925c90420a0cb31a4fa812f4a4f2f4"
