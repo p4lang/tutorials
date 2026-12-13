@@ -101,10 +101,11 @@ you will need to do one of the following:
 + Install the P4 development tools on an existing system with a
   supported version of Ubuntu Linux.
 + Install P4 development tools and also
-  [P4sim](https://github.com/HapCommSys/p4sim).
-  + Note: No instructions have been written yet on how to run the
-    tutorials exercises using P4sim.  If your goal is to learn from
-    doing the exercises, we recommend you ignore P4sim for now.
+  [P4sim](https://github.com/RoboNets-Dresden/p4sim).
+  + Note: The exercises are written for Mininet, and the options
+    above are all you need to do them.  P4sim runs most of them in
+    the ns-3 network simulator instead; see
+    [`P4sim/README.md`](./doc/P4sim/README.md) for which ones and how.
 
 See the appropriate section below for more details on your choice.
 
@@ -146,25 +147,25 @@ for its install scripts to work).
 
 ### Install P4 development tools and also P4sim
 
-[P4sim](https://github.com/HapCommSys/p4sim) is a lightweight,
-dependency-free P4 packet-processing simulator designed for learning
-and experimentation.  Unlike BMv2 or P4-DPDK, P4sim does **not**
-emulate a full switch pipeline.  Instead, it provides a minimal
-execution environment that evaluates P4 parser, control, and deparser
-logic on user-provided packets.
+[P4sim](https://github.com/RoboNets-Dresden/p4sim) runs P4 programs in
+the [ns-3 network simulator](https://www.nsnam.org/).  Its switches
+execute their P4 program on BMv2, the same behavioral model that the
+exercises use, with v1model, PSA or PNA, while ns-3 provides the
+network, the traffic and the time.  Unlike Mininet, which runs BMv2
+switches in real time, P4sim runs them in simulated time.
 
 P4sim is intended for:
 
-* Running P4 programs without installing large data plane frameworks
-* Quickly testing parser and control-flow behavior
-* Understanding how P4 programs process packets step-by-step
+* Running the P4 programs of the exercises, and your own, in ns-3
+  simulations, with checks of their results
+* Studying timing, queues and congestion, for example ECN, active
+  queue management and in-band telemetry, with ns-3's TCP and
+  applications
+* Evaluating programmable networks at scale, also in parallel
 
-P4sim is **not** a performance model and does not aim to replicate
-full-featured switch behavior (such as multitable pipelines, extern
-objects, or architecture-specific metadata).  It is mainly a
-**teaching and debugging tool**.
-
-To learn more or try P4sim examples, see:
+P4sim has its own install script; if this repository's install script
+has installed BMv2 already, it uses that BMv2.  To install P4sim, run
+the exercises in it, or try its examples, see:
 [`P4sim/README.md`](./doc/P4sim/README.md)
 
 # How to Contribute
