@@ -105,7 +105,22 @@ control MyIngress(inout headers hdr,
     }
     action set_ecmp_select(bit<16> ecmp_base, bit<32> ecmp_count) {
         /* TODO: hash on 5-tuple and save the hash result in meta.ecmp_select
-           so that the ecmp_nhop table can use it to make a forwarding decision accordingly */
+         * so that the ecmp_nhop table can use it to make a forwarding decision
+         * accordingly.
+         *
+         * Hint: use the extern function hash(), which v1model.p4 declares as:
+         *
+         *   extern void hash<O, T, D, M>(out O result, in HashAlgorithm algo,
+         *                                in T base, in D data, in M max);
+         *
+         * - For algo, use HashAlgorithm.crc16.
+         * - data is a list of the fields to hash, written between { and }.
+         * - If max is at least 1, result is in the range [base, base+max-1].
+         *
+         * The control plane chooses the values of the action parameters:
+         * ecmp_base is the smallest value that meta.ecmp_select should get, and
+         * ecmp_count is how many different values it can get, one per next hop.
+         */
     }
     action set_nhop(bit<48> nhop_dmac, bit<32> nhop_ipv4, bit<9> port) {
         hdr.ethernet.dstAddr = nhop_dmac;
