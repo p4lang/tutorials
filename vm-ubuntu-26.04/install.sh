@@ -16,7 +16,7 @@ print_usage() {
     1>&2 echo "usage: $0 [ latest | <date> ]"
     1>&2 echo ""
     1>&2 echo "Dates supported:"
-    1>&2 echo "    2026-Oct-01"
+    1>&2 echo "    2026-Dec-21"
 }
 
 if [ $# -eq 0 ]
@@ -32,6 +32,12 @@ else
 fi
 
 case ${VERSION} in
+    2026-Dec-21)
+	export INSTALL_BEHAVIORAL_MODEL_SOURCE_VERSION="95a05315668b4e002166186f387fd2a15549f42f"
+	export INSTALL_PI_SOURCE_VERSION="95a05315668b4e002166186f387fd2a15549f42f"
+	export INSTALL_P4C_SOURCE_VERSION="95a05315668b4e002166186f387fd2a15549f42f"
+	export INSTALL_PTF_SOURCE_VERSION="95a05315668b4e002166186f387fd2a15549f42f"
+	;;
     2026-Oct-01)
 	export INSTALL_BEHAVIORAL_MODEL_SOURCE_VERSION="0bf80968bbd533e5bb58f849743001ae8221b715"
 	export INSTALL_PI_SOURCE_VERSION="04bf8ac8a0c00cd8a663f1f936fdaadc8b7a658c"
