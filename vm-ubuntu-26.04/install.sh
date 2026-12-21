@@ -16,12 +16,13 @@ print_usage() {
     1>&2 echo "usage: $0 [ latest | <date> ]"
     1>&2 echo ""
     1>&2 echo "Dates supported:"
+    1>&2 echo "    2026-Oct-01"
     1>&2 echo "    2026-Dec-21"
 }
 
 if [ $# -eq 0 ]
 then
-    VERSION="2026-Oct-01"
+    VERSION="2026-Dec-21"
     echo "No version specified.  Defaulting to ${VERSION}"
 elif [ $# -eq 1 ]
 then
@@ -34,9 +35,9 @@ fi
 case ${VERSION} in
     2026-Dec-21)
 	export INSTALL_BEHAVIORAL_MODEL_SOURCE_VERSION="95a05315668b4e002166186f387fd2a15549f42f"
-	export INSTALL_PI_SOURCE_VERSION="95a05315668b4e002166186f387fd2a15549f42f"
-	export INSTALL_P4C_SOURCE_VERSION="95a05315668b4e002166186f387fd2a15549f42f"
-	export INSTALL_PTF_SOURCE_VERSION="95a05315668b4e002166186f387fd2a15549f42f"
+	export INSTALL_PI_SOURCE_VERSION="f35bc74facdf89add17c34735146caa1a3703ce4"
+	export INSTALL_P4C_SOURCE_VERSION="23b3b8d65b8c024620d37e674eba22d062ac0d53"
+	export INSTALL_PTF_SOURCE_VERSION="36a686535bfa264608801fdfdd9ba540cfac40a2"
 	;;
     2026-Oct-01)
 	export INSTALL_BEHAVIORAL_MODEL_SOURCE_VERSION="0bf80968bbd533e5bb58f849743001ae8221b715"
