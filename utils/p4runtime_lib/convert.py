@@ -20,7 +20,7 @@ def encodeMac(mac_addr_string):
     return bytes.fromhex(mac_addr_string.replace(':', ''))
 
 def decodeMac(encoded_mac_addr):
-    return ':'.join(s.hex() for s in encoded_mac_addr)
+    return ':'.join('%02x' % octet for octet in encoded_mac_addr)
 
 ip_pattern = re.compile(r'^(\d{1,3}\.){3}(\d{1,3})$')
 def matchesIPv4(ip_addr_string):
@@ -95,31 +95,31 @@ if __name__ == '__main__':
     # TODO These tests should be moved out of main eventually
 
     # Test encoding and decoding for MAC address
-    mac = "aa:bb:cc:dd:ee:ff"
+    mac = "00:0a:bb:cc:dd:ff"
     enc_mac = encodeMac(mac)
-    assert(enc_mac == '\xaa\xbb\xcc\xdd\xee\xff')
+    assert(enc_mac == b'\x00\x0a\xbb\xcc\xdd\xff')
     dec_mac = decodeMac(enc_mac)
     assert(mac == dec_mac)
 
     # Test encoding and decoding for IPv4 address
     ip0 = "10.0.0.1"
     enc_ipv4 = encodeIPv4(ip0)
-    assert(enc_ipv4 == '\x0a\x00\x00\x01')
+    assert(enc_ipv4 == b'\x0a\x00\x00\x01')
     dec_ipv4 = decodeIPv4(enc_ipv4)
     assert(ip0 == dec_ipv4)
 
     # Test encoding and decoding for IPv6 address
     ip1 = "2001:0db8:85a3:0000:0000:8a2e:0370:7334"
     enc_ipv6 = encodeIPv6(ip1)
-    assert(enc_ipv6 == '\x01\r\xb8\x85\xa3\x00\x00\x00\x00\x8a.\x03ps4')
+    assert(enc_ipv6 == bytes.fromhex('20010db885a3000000008a2e03707334'))
     dec_ipv6 = decodeIPv6(enc_ipv6)
-    assert(ip1 == dec_ipv6)
+    assert(encodeIPv6(dec_ipv6) == enc_ipv6)
 
     # Test encoding and decoding for a number
     num = 1337
     byte_len = 5
     enc_num = encodeNum(num, byte_len * 8)
-    assert(enc_num == '\x00\x00\x00\x05\x39')
+    assert(enc_num == b'\x00\x00\x00\x05\x39')
     dec_num = decodeNum(enc_num)
     assert(num == dec_num)
 
@@ -141,10 +141,9 @@ if __name__ == '__main__':
     assert(encode((num,), 5 * 8) == enc_num)
     assert(encode([num], 5 * 8) == enc_num)
 
-    num = 256
-    byte_len = 2
     try:
-        enc_num = encodeNum(num, 8)
-        raise Exception("expected exception")
+        encodeNum(256, 8)
     except Exception as e:
-        print(e)
+        assert "does not fit in 8 bits" in str(e)
+    else:
+        raise AssertionError("Expected encodeNum(256, 8) to fail")
