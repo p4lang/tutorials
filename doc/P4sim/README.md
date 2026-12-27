@@ -31,7 +31,7 @@ git clone https://github.com/RoboNets-Dresden/p4sim.git ns3.39/contrib/p4sim
 ns3.39/contrib/p4sim/install.sh
 ```
 
-The script asks for your sudo password, installs the Ubuntu packages and p4c, builds BMv2 1.15.9 into `/usr/local`, and builds and tests ns-3 with P4sim. If a BMv2 is installed in `/usr/local` already, for example by this repository's [install script](../../vm-ubuntu-24.04/README.md), it uses that one, and the script tells what such a BMv2 lacks; `BMV2_REBUILD=1` builds BMv2 1.15.9 instead. For ns-3.49, replace `ns-3.39` and `ns3.39` by `ns-3.49` and `ns3.49`. P4sim's [installation guide](https://github.com/RoboNets-Dresden/p4sim/blob/main/doc/installation.md) has the details and the other ways, and [Docker](https://github.com/RoboNets-Dresden/p4sim/blob/main/doc/docker.md) runs P4sim without installing anything.
+The script asks for your sudo password, installs the Ubuntu packages and p4c, builds BMv2 1.15.9 into `/usr/local`, and builds and tests ns-3 with P4sim. If a BMv2 is installed in `/usr/local` already, for example by this repository's [install script](../../vm-ubuntu-24.04/README.md), it uses that one, and the script tells what such a BMv2 lacks; `BMV2_REBUILD=1` builds BMv2 1.15.9 instead. These commands use ns-3.39, the oldest supported release; P4sim's CI also tests ns-3.49, the newest. For ns-3.49, replace `ns-3.39` and `ns3.39` by `ns-3.49` and `ns3.49`. P4sim's [installation guide](https://github.com/RoboNets-Dresden/p4sim/blob/main/doc/installation.md) has the details and the other ways, and [Docker](https://github.com/RoboNets-Dresden/p4sim/blob/main/doc/docker.md) runs P4sim without installing anything.
 
 Then run the first example and a test suite:
 
